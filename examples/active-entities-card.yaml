@@ -1,0 +1,10 @@
+type: custom:ha-active-entities-card
+al_layout: ticker
+al_groups:
+  - light
+  - window
+  - door
+al_chip_label: area
+al_tap: info
+al_exclude:
+  - light.lampen
