@@ -36,6 +36,7 @@ Dashboard in edit mode → **Add card** → **HA Active Entities**. The defaults
 | **Exclude entities** | Entities that never appear, e.g. group lights that would list everything twice. |
 | **Show room** | Show the room (area) of each entity (detailed layout). |
 | **Chip label** | Compact and marquee: label chips by name or by room. |
+| **Chip color** | Color of the chips (`al_color`). |
 | **Marquee text / speed / always scroll** | Marquee only: own intro text, scroll speed, and whether it scrolls even when everything fits. |
 | **Tap action** | Switch lamps and show details for the rest, always show details, or do nothing. |
 | **Text when nothing is active** | Own text for the empty state. |

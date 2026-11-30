@@ -36,6 +36,7 @@ Dashboard im Bearbeitungsmodus → **Karte hinzufügen** → **HA Active Entitie
 | **Entitäten ausschließen** | Entitäten, die nie erscheinen, z. B. Gruppenlichter, die sonst alles doppelt auflisten. |
 | **Raum anzeigen** | Raum (Bereich) jeder Entität anzeigen (Layout detailliert). |
 | **Chip-Beschriftung** | Kompakt und Laufschrift: Chips nach Name oder nach Raum beschriften. |
+| **Farbe der Chips** | Farbe der Chips (`al_color`). |
 | **Laufschrift-Text / Geschwindigkeit / immer scrollen** | Nur Laufschrift: eigener Einleitungstext, Geschwindigkeit, und ob sie auch scrollt, wenn alles Platz hat. |
 | **Tipp-Aktion** | Lampen schalten und bei den übrigen Details zeigen, immer Details zeigen oder nichts tun. |
 | **Text, wenn nichts aktiv ist** | Eigener Text für den leeren Zustand. |

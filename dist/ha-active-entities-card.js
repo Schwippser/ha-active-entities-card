@@ -1,5 +1,5 @@
 /* HA Active Entities – neutrale Einzelkarte (ohne eigene Styles), erzeugt aus dem HA Ultimate Card Package (build_neutral_card.py). Nicht von Hand ändern. */
-/* HA Ultimate Card Package – i18n core (English = source language, German translation embedded; other languages: ./translations/<lang>.json) */
+/* HA Ultimate Card Package – i18n core (English = source language, translation files in ./translations/<lang>.json) */
 (() => {
   if (globalThis.__UCP_AE_I18N) return;
   const stackUrl = () => { try { return (new Error().stack || "").match(/https?:\/\/[^\s)]+?ha-active-entities-card[^\s):]*\.js[^\s):]*/)?.[0] ?? ""; } catch { return ""; } };
@@ -8,8 +8,8 @@
   const query = (scriptUrl.match(/\?[^#]*/) || [""])[0];
   const state = { dict: null, requested: undefined, cache: {}, listeners: new Set(), seen: new WeakSet() };
   const normalize = (value) => String(value || "en").toLowerCase().replace("_", "-");
-  const EMBEDDED = {"de":{"Active":"Aktiv","Active Entities":"Aktive Entitäten","Always show details":"Immer Details anzeigen","Area":"Bereich","Bar":"Bar · Balken","Center":"Mitte","Centered":"Zentriert","Chip text":"Chip-Text","Climate":"Climate · Klima","Clock":"Clock · Uhr","Close":"Schließen","Color":"Farbe","Compact":"Kompakt","Covers and blinds":"Rollläden und Jalousien","Covers open":"Rollläden offen","Detailed":"Ausführlich","Doors":"Türen","Doors open":"Türen offen","Double":"Doppelt","E":"O","ESE":"OSO","Edit":"Bearbeiten","Energy":"Energie","Energy Power Flow":"Energy Power Flow (Energiefluss)","Energy Values":"Energy Values · Energiewerte","Entities (one bar per entity)":"Entitäten (ein Balken pro Entität)","Entity":"Entität","Exclude entities":"Entitäten ausschließen","Fan":"Lüfter","Fans":"Ventilatoren","Fans on":"Ventilatoren an","Graph":"Graph · Verlauf","Grid":"Raster","Groups to show":"Anzuzeigende Gruppen","Home":"Haus","Icon (optional, e.g. mdi:lightbulb)":"Symbol (optional, z. B. mdi:lightbulb)","Lamps":"Lampen","Lamps on":"Lampen an","Layout":"Darstellung","Left":"Links","Light":"Light · Licht","List":"Liste","Locks":"Schlösser","Marquee":"Laufschrift","Media players":"Mediaplayer","Mediaplayer":"Mediaplayer · Medienplayer","Minimal":"Minimal","Music":"Musik","NE":"NO","Name":"Name","No action":"Keine Aktion","No area":"Kein Bereich","Nothing active":"Nichts aktiv","On tap":"Beim Antippen","Play":"Abspielen","Players active":"Wiedergabe aktiv","Please select an entity.":"Bitte eine Entität auswählen.","Popup":"Popup","Power":"Leistung","Ready":"Bereit","Right":"Rechts","SE":"SO","Show":"Anzeigen","Show area":"Bereich anzeigen","Show group names":"Gruppennamen anzeigen","Show room names under the icons":"Raumnamen unter den Icons anzeigen","Size":"Größe","State":"State · Zustand","Switch":"Switch · Schalter","Switch lamps, details for others":"Lampen schalten, bei anderen Details","Switches":"Schalter","Switches on":"Schalter an","Text when nothing is active":"Text, wenn nichts aktiv ist","Name (optional)":"Name (optional)","Title":"Titel","Title (optional)":"Titel (optional)","Track":"Titel","Turn all off":"Alle ausschalten","Unlocked":"Entriegelt","Weather Warning":"Wetter-Warnung","Windows":"Fenster","Windows open":"Fenster offen","from":"ab","more":"weitere","pp":"%-Pkt.","BirdNET":"BirdNET","Dial":"Rad","The following {n} lamps are on:":"Es sind folgende {n} Lampen eingeschaltet:","The following lamp is on:":"Es ist folgende Lampe eingeschaltet:","The following {n} switches are on:":"Es sind folgende {n} Schalter eingeschaltet:","The following switch is on:":"Es ist folgender Schalter eingeschaltet:","The following {n} fans are on:":"Es sind folgende {n} Ventilatoren eingeschaltet:","The following fan is on:":"Es ist folgender Ventilator eingeschaltet:","The following {n} windows are open:":"Es sind folgende {n} Fenster geöffnet:","The following window is open:":"Es ist folgendes Fenster geöffnet:","The following {n} doors are open:":"Es sind folgende {n} Türen geöffnet:","The following door is open:":"Es ist folgende Tür geöffnet:","The following {n} covers are open:":"Es sind folgende {n} Rollläden und Jalousien geöffnet:","The following cover is open:":"Es ist folgender Rollladen geöffnet:","The following {n} locks are unlocked:":"Es sind folgende {n} Schlösser entsperrt:","The following lock is unlocked:":"Es ist folgendes Schloss entsperrt:","The following {n} media players are active:":"Es laufen folgende {n} Mediaplayer:","The following media player is active:":"Es läuft folgender Mediaplayer:","The following {n} entities are active:":"Es sind folgende {n} Entitäten aktiv:","The following entity is active:":"Es ist folgende Entität aktiv:","Marquee text ({n} = number, {label} = group name; empty = automatic sentence per group)":"Text der Laufschrift ({n} = Anzahl, {label} = Gruppenname; leer = automatischer Satz je Gruppe)","Marquee speed (px per second, default 60)":"Geschwindigkeit der Laufschrift (px pro Sekunde, Standard 60)","Marquee always on (off: only when the text does not fit)":"Laufschrift immer an (aus: nur wenn der Text nicht in die Karte passt)","Updates":"Updates","Installing…":"Wird installiert …","{n} not available":"{n} nicht verfügbar","Show updates from":"Updates anzeigen von","Marketplace":"Marketplace","Supervisor":"Supervisor","Home Assistant Supervisor (apps)":"Home Assistant Supervisor (Apps)","Exclude update entities":"Update-Entitäten ausschließen","Show versions":"Versionen anzeigen","Also show up-to-date entries":"Auch aktuelle Einträge anzeigen","Supervisor color (optional)":"Farbe Supervisor (optional)","Marketplace color (optional)":"Farbe Marketplace (optional)","Installed":"Installiert","Latest":"Neu","Show list":"Liste anzeigen","Hide list":"Liste ausblenden","Sum":"Summe","Minimum":"Minimum","Maximum":"Maximum","Value":"Wert"}};
-  const loadFile = (code) => state.cache[code] ??= EMBEDDED[code] ? Promise.resolve(EMBEDDED[code]) : fetch(`${base}translations/${code}.json${query}`, { cache: "no-cache" })
+  const EMBED = {de: {"Action failed.": "Aktion fehlgeschlagen.", "Active": "Aktiv", "Active Entities": "Aktive Entitäten", "Active clients": "Clients aktiv", "Air humidity": "Luftfeuchte", "Alignment": "Ausrichtung", "Always show details": "Immer Details anzeigen", "Area": "Bereich", "Bar": "Bar · Balken", "Brightness": "Helligkeit", "Capacity": "Kapazität", "Card type": "Kartentyp", "Center": "Mitte", "Centered": "Zentriert", "Charging": "Lädt", "Charging power": "Ladeleistung", "Chip text": "Chip-Text", "Climate": "Climate · Klima", "Clock": "Clock · Uhr", "Close": "Schließen", "Color": "Farbe", "Color ": "Farbe ", "Color temperature": "Farbtemperatur", "Compact": "Kompakt", "Covers and blinds": "Rollläden und Jalousien", "Covers open": "Rollläden offen", "Cycles": "Zyklen", "Detailed": "Ausführlich", "Domains on blocklist": "Domains auf Blockliste", "Doors": "Türen", "Doors open": "Türen offen", "Double": "Doppelt", "E": "O", "ESE": "OSO", "Edit": "Bearbeiten", "Effect": "Effekt", "Elapsed": "Verstrichen", "Energy": "Energie", "Energy Power Flow": "Energy Power Flow (Energiefluss)", "Energy Values": "Energy Values · Energiewerte", "Entities (one bar per entity)": "Entitäten (ein Balken pro Entität)", "Entity": "Entität", "Exclude entities": "Entitäten ausschließen", "Fan": "Lüfter", "Fans": "Ventilatoren", "Fans on": "Ventilatoren an", "Forwarded": "Weitergeleitet", "From cache": "Aus Cache", "Graph": "Graph · Verlauf", "Grid": "Raster", "Groups to show": "Anzuzeigende Gruppen", "Hide icon": "Icon ausblenden", "Hide name": "Name ausblenden", "Home": "Haus", "Humidity": "Feuchte", "Icon (optional, e.g. mdi:lightbulb)": "Symbol (optional, z. B. mdi:lightbulb)", "Icon color": "Farbe Icon", "Icon size (px)": "Icongröße (px)", "Lamps": "Lampen", "Lamps on": "Lampen an", "Last cycle": "Letzter Zyklus", "Last cycle cost": "Kosten letzter Zyklus", "Last cycle energy": "Energie letzter Zyklus", "Layout": "Darstellung", "Left": "Links", "Light": "Light · Licht", "List": "Liste", "Locks": "Schlösser", "Maintenance": "Wartung", "Marquee": "Laufschrift", "Media players": "Mediaplayer", "Mediaplayer": "Mediaplayer · Medienplayer", "Minimal": "Minimal", "Mode": "Modus", "Music": "Musik", "NE": "NO", "Name": "Name", "Name color": "Farbe Name", "Name font size (px)": "Schriftgröße Namen (px)", "No action": "Keine Aktion", "No area": "Kein Bereich", "Nothing active": "Nichts aktiv", "On tap": "Beim Antippen", "Phase sensor": "Phasen-Sensor", "Play": "Abspielen", "Players active": "Wiedergabe aktiv", "Please select an entity.": "Bitte eine Entität auswählen.", "Popup": "Popup", "Power": "Leistung", "Power sensor": "Leistungs-Sensor", "Pressure": "Druck", "Profile": "Profil", "Program selection (select)": "Programmauswahl (select)", "Program sensor": "Programm-Sensor", "Progress sensor": "Fortschritt-Sensor", "Projected energy": "Projizierte Energie", "Ready": "Bereit", "Recommendations": "Empfehlungen", "Remaining": "Restzeit", "Remaining ": "Restzeit ", "Remaining runtime": "Restlaufzeit", "Remaining time": "Restzeit", "Remaining time sensor": "Restzeit-Sensor", "Right": "Rechts", "SE": "SO", "Show": "Anzeigen", "Show area": "Bereich anzeigen", "Show group names": "Gruppennamen anzeigen", "Show room names under the icons": "Raumnamen unter den Icons anzeigen", "Size": "Größe", "Source": "Quelle", "State": "State · Zustand", "Switch": "Switch · Schalter", "Switch lamps, details for others": "Lampen schalten, bei anderen Details", "Switches": "Schalter", "Switches on": "Schalter an", "Text when nothing is active": "Text, wenn nichts aktiv ist", "Name (optional)": "Name (optional)", "Title": "Titel", "Title (optional)": "Titel (optional)", "Total clients": "Clients gesamt", "Total duration": "Gesamtdauer", "Total energy": "Energie gesamt", "Track": "Titel", "Turn all off": "Alle ausschalten", "UV index": "UV-Index", "Unique domains": "Eindeutige Domains", "Unlocked": "Entriegelt", "Volume": "Lautstärke", "Weather Warning": "Wetter-Warnung", "Windows": "Fenster", "Windows open": "Fenster offen", "from": "ab", "more": "weitere", "pp": "%-Pkt.", "BirdNET": "BirdNET", "Last": "Zuletzt", "Dial": "Rad", "The following {n} lamps are on:": "Es sind folgende {n} Lampen eingeschaltet:", "The following lamp is on:": "Es ist folgende Lampe eingeschaltet:", "The following {n} switches are on:": "Es sind folgende {n} Schalter eingeschaltet:", "The following switch is on:": "Es ist folgender Schalter eingeschaltet:", "The following {n} fans are on:": "Es sind folgende {n} Ventilatoren eingeschaltet:", "The following fan is on:": "Es ist folgender Ventilator eingeschaltet:", "The following {n} windows are open:": "Es sind folgende {n} Fenster geöffnet:", "The following window is open:": "Es ist folgendes Fenster geöffnet:", "The following {n} doors are open:": "Es sind folgende {n} Türen geöffnet:", "The following door is open:": "Es ist folgende Tür geöffnet:", "The following {n} covers are open:": "Es sind folgende {n} Rollläden und Jalousien geöffnet:", "The following cover is open:": "Es ist folgender Rollladen geöffnet:", "The following {n} locks are unlocked:": "Es sind folgende {n} Schlösser entsperrt:", "The following lock is unlocked:": "Es ist folgendes Schloss entsperrt:", "The following {n} media players are active:": "Es laufen folgende {n} Mediaplayer:", "The following media player is active:": "Es läuft folgender Mediaplayer:", "The following {n} entities are active:": "Es sind folgende {n} Entitäten aktiv:", "The following entity is active:": "Es ist folgende Entität aktiv:", "Marquee text ({n} = number, {label} = group name; empty = automatic sentence per group)": "Text der Laufschrift ({n} = Anzahl, {label} = Gruppenname; leer = automatischer Satz je Gruppe)", "Marquee speed (px per second, default 60)": "Geschwindigkeit der Laufschrift (px pro Sekunde, Standard 60)", "Marquee always on (off: only when the text does not fit)": "Laufschrift immer an (aus: nur wenn der Text nicht in die Karte passt)", "Updates": "Updates", "Installing…": "Wird installiert …", "{n} not available": "{n} nicht verfügbar", "Show updates from": "Updates anzeigen von", "Marketplace": "Marketplace", "Supervisor": "Supervisor", "Home Assistant Supervisor (apps)": "Home Assistant Supervisor (Apps)", "Exclude update entities": "Update-Entitäten ausschließen", "Show versions": "Versionen anzeigen", "Also show up-to-date entries": "Auch aktuelle Einträge anzeigen", "Supervisor color (optional)": "Farbe Supervisor (optional)", "Marketplace color (optional)": "Farbe Marketplace (optional)", "Installed": "Installiert", "Latest": "Neu", "Show list": "Liste anzeigen", "Hide list": "Liste ausblenden", "Sum": "Summe", "Minimum": "Minimum", "Maximum": "Maximum", "Value": "Wert", "Font size of the extra information (px)": "Schriftgröße der Zusatzinformationen (px)", "Title position": "Titelposition", "Chip color (optional, e.g. #00e5ff)": "Farbe der Chips (optional, z. B. #00e5ff)"}};
+  const loadFile = (code) => state.cache[code] ??= EMBED[code] ? Promise.resolve(EMBED[code]) : fetch(`${base}translations/${code}.json${query}`, { cache: "no-cache" })
     .then((response) => response.ok ? response.json() : null).catch(() => null);
   async function load(lang) {
     for (const code of [...new Set([lang, lang.split("-")[0]])]) {
@@ -208,6 +208,7 @@ const UCP_CARDS = {
       { name: "entities", selector: { entity: { multiple: true } } },
       { name: "al_exclude", selector: { entity: { multiple: true } } },
       ...(c.al_layout === "ticker" ? [ucpSelect("al_chip_label", { name: "Name", area: "Area" }), ucpText("al_ticker_text"), ucpNumber("al_ticker_speed", { min: 10, max: 400, step: 5 }), ucpBool("al_ticker_always")] : c.al_layout === "compact" ? [ucpSelect("al_chip_label", { name: "Name", area: "Area" })] : c.al_layout === "minimal" ? [ucpGrid(ucpBool("al_tile_names"), ucpBool("al_group_names"))] : [ucpBool("al_show_area")]),
+      ucpText("al_color"),
       ucpSelect("al_tap", { auto: "Switch lamps, details for others", info: "Always show details", none: "No action" }),
       ucpText("al_empty_text")],
   },
@@ -251,11 +252,21 @@ const ucpTypeId = (type) => UCP_TYPE_INTERNAL[type] ?? type;
 const ucpAlign = (value, fallback = "left") => Object.hasOwn(UCP_ALIGN, value) ? value : fallback;
 const ucpGrid = (...schema) => ({ name: "", type: "grid", schema });
 const ucpIconField = (name) => ({ name, selector: { icon: {} } });
+const ucpGroup = (title, schema) => ({ name: "", type: "expandable", title, schema });
 
 // Kopfzeilen des Editors (für alle Kartentypen gleich): Name | Icon, Name ausblenden | Icon ausblenden, Status ausblenden | Laufschrift
 
 // Optionen, die im aufklappbaren Bereich "Styling" (Farben, Größen, Schriftgrößen) landen
 
+const UCP_DETAIL_LABELS = {
+  battery: ["Charging power", "Remaining runtime", "Capacity"], climate: ["Mode", "Air humidity", "Fan", "Profile"],
+  light: ["Brightness", "Color temperature", "Effect"], mediaplayer: ["Source", "Volume", "Status"],
+  slider: ["Status"],
+  pihole: ["Domains on blocklist", "Unique domains", "Active clients", "Total clients", "From cache", "Forwarded", "Updates"],
+  washdata: ["Power", "Remaining time", "Total duration", "Elapsed", "Phase", "Cycles", "Total energy", "Projected energy", "Last cycle", "Last cycle energy", "Last cycle cost", "Maintenance", "Recommendations"],
+  "weather-forecast": ["Humidity", "Wind", "UV index", "Pressure"],
+};
+const ucpDetailName = (index) => "detail_builtin_" + index;
 // Sortiert [token, eintrag]-Paare nach der gespeicherten Reihenfolge (detail_order); nicht gelistete Einträge folgen in Standardreihenfolge
 
 // Winkel (0–360°) → Himmelsrichtung; Texte (z. B. "NW") bleiben unverändert
@@ -281,15 +292,26 @@ function ucpColorValue(value) {
 // Standard-Details, die ohne eigene Einstellung ausgeblendet sind (Wert steht schon an anderer Stelle der Karte)
 // Farbauswahl der Light-Karte: fünf Farben (Konfiguration light_colors, Hex kommagetrennt); Lampen ohne Farbe nutzen fünf Farbtemperaturen
 
+const UCP_DEFAULT_HIDDEN = { slider: [0], mediaplayer: [1], light: [0], washdata: [2, 3, 7, 9, 10, 12], pihole: [0, 1, 3] };
+
 const UCP_LABELS = {
 
-  al_layout: "Layout", al_groups: "Groups to show", al_exclude: "Exclude entities", up_sources: "Show updates from", up_exclude: "Exclude update entities", up_show_versions: "Show versions", up_show_all: "Also show up-to-date entries", up_color_supervisor: "Supervisor color (optional)", up_color_marketplace: "Marketplace color (optional)", al_show_area: "Show area", al_tap: "On tap", al_chip_label: "Chip text", al_ticker_text: "Marquee text ({n} = number, {label} = group name; empty = automatic sentence per group)", al_ticker_speed: "Marquee speed (px per second, default 60)", al_ticker_always: "Marquee always on (off: only when the text does not fit)", al_tile_names: "Show room names under the icons", al_group_names: "Show group names", al_empty_text: "Text when nothing is active",
+  al_color: "Chip color (optional, e.g. #00e5ff)", al_layout: "Layout", al_groups: "Groups to show", al_exclude: "Exclude entities", up_sources: "Show updates from", up_exclude: "Exclude update entities", up_show_versions: "Show versions", up_show_all: "Also show up-to-date entries", up_color_supervisor: "Supervisor color (optional)", up_color_marketplace: "Marketplace color (optional)", al_show_area: "Show area", al_tap: "On tap", al_chip_label: "Chip text", al_ticker_text: "Marquee text ({n} = number, {label} = group name; empty = automatic sentence per group)", al_ticker_speed: "Marquee speed (px per second, default 60)", al_ticker_always: "Marquee always on (off: only when the text does not fit)", al_tile_names: "Show room names under the icons", al_group_names: "Show group names", al_empty_text: "Text when nothing is active",
 
   name: "Name (optional)", 
 
-          title_icon: "Icon", 
+      title_font_size: "Name font size (px)", title_color: "Name color", title_icon_color: "Icon color",         
 
-  ...NB_LABELS,    icon: "Icon (optional, e.g. mdi:lightbulb)",
+       title_icon_size: "Icon size (px)",   title_icon: "Icon", 
+      
+  hide_title_icon: "Hide icon", hide_title: "Hide name",  
+
+  wd_program: "Program sensor", wd_remaining: "Remaining time sensor", wd_progress: "Progress sensor",
+  wd_power: "Power sensor", wd_phase: "Phase sensor", wd_select: "Program selection (select)",
+
+  ...NB_LABELS,  card_type: "Card type",  icon: "Icon (optional, e.g. mdi:lightbulb)",
+
+   detail_font_size: "Font size of the extra information (px)", title_align: "Title position",  
 
 };
 
@@ -307,8 +329,19 @@ function ucpConfig(config) {
   const toggleTap = ({});
   return { detail_align: horizontal ? "left" : "center", led_segments: 24, ...toggleTap,
     ...(({})),
-    ...UCP_CARDS[card_type].defaults, ...settings, title_align: horizontal ? "left" : "center", // Das große Icon in der Mitte gibt es nicht mehr (Schalten über den Status-Text)
+    ...UCP_CARDS[card_type].defaults, ...settings, title_align: settings.title_align ?? (horizontal ? "left" : "center"), // Das große Icon in der Mitte gibt es nicht mehr (Schalten über den Status-Text)
     hide_main_icon: true, name, name_marquee, type: UCP_TYPE, card_type };
+}
+
+function ucpLeanConfig(c) {
+  const base = ucpConfig({ card_type: c.card_type }), out = {};
+  for (const [k, v] of Object.entries(c)) {
+    if (k === "card_type" || v === undefined || v === null) continue;
+    if (k === "detail_builtin_settings" && false) continue;
+    if (k !== "type" && JSON.stringify(v) === JSON.stringify(base[k])) continue;
+    out[k] = v;
+  }
+  return out;
 }
 
 class UltimateCardEditor extends HTMLElement {
@@ -326,10 +359,15 @@ class UltimateCardEditor extends HTMLElement {
     this._render();
   }
 
+  _rows() { return ucpType() === "mediaplayer" ? [] : UCP_DETAIL_LABELS[ucpType()] ?? []; }
+
   _render() {
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (field) => ucpT(UCP_LABELS[field.name] ?? field.name);
+      this._form.computeLabel = (field) => {
+        const m = /^bd\d+_(.*)$/.exec(field.name);
+        return m ? ucpT({ name: "Name", align: "Alignment", hide: "Hide", source: "Entity" }[m[1]]) : ucpT(UCP_LABELS[field.name] ?? field.name);
+      };
       this._form.addEventListener("value-changed", (event) => {
         event.stopPropagation();
         this._change(event.detail.value);
@@ -337,23 +375,43 @@ class UltimateCardEditor extends HTMLElement {
       this.append(this._form);
     }
     const c = this._config;
-    this._form.schema = ucpTrSchema([ucpGrid(ucpText("name"), ucpIconField("title_icon")), ...UCP_CARDS[ucpType()].schema(c, undefined, this._hass)]);
+    const rows = this._rows().map((label, i) => ucpGroup(label, [
+      ucpGrid(ucpText("bd" + i + "_name"), ucpSelect("bd" + i + "_align", UCP_ALIGN)),
+      ucpGrid(ucpBool("bd" + i + "_hide"), { name: "bd" + i + "_source", selector: { entity: {} } })]));
+    this._form.schema = ucpTrSchema([ucpGrid(ucpText("name"), ucpIconField("title_icon")), ucpGrid(ucpBool("hide_title"), ucpBool("hide_title_icon")), ucpSelect("title_align", UCP_ALIGN), ...UCP_CARDS[ucpType()].schema(c, undefined, this._hass),
+      ...(rows.length ? [ucpGroup("Details", [ucpText("detail_font_size"), ...rows])] : [])]);
     this._form.hass = this._hass;
-    this._form.data = { ...c };
+    const data = { ...c };
+    this._rows().forEach((label, i) => {
+      const d = ucpBuiltinDetail(c, i);
+      for (const k of ["name", "align", "hide", "source"]) if (d[k] != null) data["bd" + i + "_" + k] = d[k];
+    });
+    this._form.data = data;
   }
 
   _change(value) {
     if (!value) return;
     const next = { ...this._config };
     const fields = (schema) => schema.flatMap((field) => field.schema && !field.name ? fields(field.schema) : [field.name]);
+    const builtins = { ...next.detail_builtin_settings };
     for (const name of fields(this._form.schema)) {
       const fieldValue = value[name];
+      const m = /^bd(\d+)_(.*)$/.exec(name);
+      if (m) {
+        const old = ucpBuiltinDetail(this._config, Number(m[1]))[m[2]];
+        if ((fieldValue ?? null) === (old ?? null) || (fieldValue === "" && old == null)) continue;
+        const row = { ...builtins[m[1]] };
+        if (fieldValue === undefined || fieldValue === null || fieldValue === "") row[m[2]] = null; else row[m[2]] = fieldValue;
+        builtins[m[1]] = row;
+        continue;
+      }
       if (fieldValue === undefined || fieldValue === null || fieldValue === "") delete next[name];
       else next[name] = fieldValue;
     }
+    if (Object.keys(builtins).length) next.detail_builtin_settings = builtins;
     this._config = ucpConfig(next);
     this._render();
-    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._config }, bubbles: true, composed: true }));
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: ucpLeanConfig(this._config) }, bubbles: true, composed: true }));
   }
 }
 
@@ -426,7 +484,7 @@ const UCP_STYLE = /* css */ `
   .dial { width: min(100%, 220px); display: grid; grid-template: "dial" 1fr / minmax(0,1fr); }
   .dial > * { grid-area: dial; min-width: 0; }
   .dial svg { width: 100%; overflow: visible; }
-  .al { --al-c: var(--title-icon-color, var(--u-accent, #3ba7d9)); display: grid; gap: 14px; width: 100%; text-align: start; }
+  .al { --al-c: var(--al-color, var(--title-icon-color, var(--u-accent, #3ba7d9))); display: grid; gap: 14px; width: 100%; text-align: start; }
   .al-group { display: grid; gap: 2px; }
   .al-head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--u-font-m, 14px); color: var(--u-text); padding-bottom: 2px; }
   .al-head ha-icon { --mdc-icon-size: 20px; color: var(--al-c); flex: none; }
@@ -472,7 +530,7 @@ const UCP_STYLE = /* css */ `
   .al-tile:hover { filter: brightness(1.2); }
   .al-tile:focus-visible { outline: 2px solid var(--al-c); outline-offset: 1px; border-radius: 6px; }
   .al-all { appearance: none; margin-top: 10px; width: 100%; padding: 8px 12px; border-radius: 10px; font: inherit; cursor: pointer; color: var(--u-text); background: color-mix(in srgb, var(--al-c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--al-c) 40%, transparent); }
-  .al-pop { --al-c: var(--title-icon-color, var(--u-accent, #3ba7d9)); }
+  .al-pop { --al-c: var(--al-color, var(--title-icon-color, var(--u-accent, #3ba7d9))); }
   .up { --up-c: var(--u-accent, var(--primary-color, #3b82d9)); display: grid; gap: 2px; }
   .up .up-stats { display: flex; justify-content: center; gap: 12px; margin: 0 0 10px; padding: 0; border-top: 0 !important; box-shadow: none !important; }
   .up .up-stats .stat { flex: 0 1 130px; min-width: 96px; }
@@ -561,6 +619,14 @@ function ucpBindTitleIcons(container) {
   });
 }
 
+const ucpBuiltinDetail = (config, index) => ({
+  name: config[ucpDetailName(index)],
+  ...(UCP_DEFAULT_HIDDEN[config.card_type]?.includes(index) ? { hide: true } : {}),
+  ...(({})),
+  ...(({})),
+  ...config.detail_builtin_settings?.[index],
+});
+
 // BirdNET: Artbilder und Artikel von Wikipedia (https), einmal geladen und im Browser gemerkt: Schlüssel -> { img, page }
 const UCP_BN_IMG = new Map();
 try { for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem("ucp-bn-img-v3") || "{}"))) if (v?.img) UCP_BN_IMG.set(k, v); } catch { /* ohne Speicher weiter */ }
@@ -576,12 +642,17 @@ class UltimateCardPackage extends HTMLElement {
       const alRow = ev.target.closest?.("[data-al]");
       if (alRow) { this._alTap(alRow.dataset.al); return; }
       const alRoom = ev.target.closest?.("[data-al-room]");
-      if (alRoom) this._alRoomPopup(alRoom.dataset.alRoom);
+      if (alRoom) { this._alRoomPopup(alRoom.dataset.alRoom); return; }
+      const button = ev.target.closest?.("button[data-action]");
+      if (button) this._act(button.dataset.action, button.dataset.value);
+    });
+    this._body.addEventListener("change", ({ target }) => {
+      if (target.dataset?.action) this._act(target.dataset.action, target.value);
     });
   }
 
   static getConfigElement() { return document.createElement(UCP_EDITOR); }
-  static getStubConfig() { return ucpConfig({}); }
+  static getStubConfig() { return ucpLeanConfig(ucpConfig({})); }
   getCardSize() { return this._energyCard?.getCardSize?.() ?? this._wrapEl?.getCardSize?.() ?? this._bar?.getCardSize() ?? this._gridSize().rows; }
   // Standardgröße im Sections-View: [Spalten, Zeilen]; Zeilen sind bewusst knapp (Zeile = 56 px + 8 px Abstand) und per Drag änderbar
   _gridSize() {
@@ -643,6 +714,17 @@ class UltimateCardPackage extends HTMLElement {
   // Einzelne Karte des Abschnitts: Zusatz "#<Nummer>" (1 = erste Karte nach der Überschrift) oder "#<Kartenname>" (name, title, heading oder entity der Karte).
   // Karte, die das aktuell geöffnete Popup besitzt, in dem diese Karte selbst liegt (verschachtelte Popups), sonst null
 
+  _closePopup() {
+    const popup = this._popup;
+    this._popup = null;
+    if (!popup) return;
+    clearTimeout(popup.timer);
+    popup.ro?.disconnect();
+    (popup.timers ?? []).forEach(clearTimeout);
+    try { popup.dialog.close(); } catch { /* ignorieren */ }
+    popup.dialog.remove();
+  }
+
   _bindStateIcons(root = this._body) {
     root.querySelectorAll("[data-state-icon]").forEach((element) => {
       const state = this._hass?.states?.[element.dataset.stateIcon];
@@ -673,6 +755,7 @@ class UltimateCardPackage extends HTMLElement {
     {}
     this.toggleAttribute("data-wrapper", false);
     this.toggleAttribute("data-cc", false);
+    { for (const [k, v] of [["al_color", "--al-color"], ["title_icon_color", "--title-icon-color"], ["title_color", "--title-color"]]) { const col = ucpColorValue(c[k]); if (col) this.style.setProperty(v, col); else this.style.removeProperty(v); } for (const [k, v] of [["title_font_size", "--title-font-size"], ["title_icon_size", "--title-icon-size"]]) { const sz = parseFloat(c[k]); if (sz > 0) this.style.setProperty(v, sz + "px"); else this.style.removeProperty(v); } }
     {}
     const isList = (false);
     const missing = (!ucpIsClock(type) && true && false && type !== "updates" && !c.entity);
@@ -691,7 +774,7 @@ class UltimateCardPackage extends HTMLElement {
     const titleIcon = (this._titleIcon());
     const cover = ucpIsClock(type) ? this._clockCover() : "";
     const paletteImage = ("");
-    const classes = [c.hide_state && "hide-state", alMin && "al-min-card", false, false, cover && "clock-with-cover", false, false].filter(Boolean).join(" ");
+    const classes = [c.hide_state && "hide-state", alMin && "al-min-card", false, false, cover && "clock-with-cover", false, false, false].filter(Boolean).join(" ");
     const titleText = c.hide_title || alMin || false ? "" : (title);
     const markup = `<ha-card${classes ? ` class="${classes}"` : ""} style="--title-align:${ucpAlign((c.title_align))}${Number(c.state_font_size) > 0 ? `;--state-font-size:${Number(c.state_font_size)}px` : ""}">${cover}${paletteImage}${titleText || titleIcon ? `<h3 class="${c.name_marquee ? "marquee-title" : ""}"><span class="title-label">${titleIcon ? `<span class="title-icon">${titleIcon}</span>` : ""}${ucpEscape(titleText)}</span></h3>` : ""}${content}${this._feedback ? `<p class="feedback" role="status">${ucpEscape(this._feedback)}</p>` : ""}</ha-card>`;
     const active = this.shadowRoot.activeElement;
@@ -765,10 +848,67 @@ class UltimateCardPackage extends HTMLElement {
     if (!paletteOnly && !this._config.clock_show_media_cover) return "";
     const image = ucpCover(this._clockMusic());
     if (typeof image !== "string" || !/^(?:\/(?![\\/])|https?:\/\/)/i.test(image)) return "";
-    return `<img class="clock-cover" data-music-palette${paletteOnly ? " hidden" : ""} src="${ucpEscape(image)}" alt="" aria-hidden="true">`;
+    const cop = this._config.clock_cover_opacity, copStyle = cop !== undefined && cop !== null && cop !== "" && Number.isFinite(Number(cop)) ? ` style="opacity:${Math.min(100, Math.max(0, Number(cop))) / 100}"` : "";
+    return `<img class="clock-cover" data-music-palette${paletteOnly ? " hidden" : ""} src="${ucpEscape(image)}"${copStyle} alt="" aria-hidden="true">`;
   }
 
   // WashData: zugehörige Entitäten werden über den Gerätenamen (friendly_name-Präfix) und die Rollenbezeichnung gefunden
+  _wd() {
+    const c = this._config;
+    const states = this._hass?.states ?? {};
+    const key = [c.entity, Object.keys(states).length, ["wd_program", "wd_remaining", "wd_progress", "wd_power", "wd_phase", "wd_select"].map((k) => c[k] || "").join("|")].join("#");
+    if (this._wdCache?.key === key) return this._wdCache.map;
+    const main = states[c.entity];
+    const roles = {
+      state: ["sensor", /^(zustand|state)$/], program: ["sensor", /^(programm|program)$/],
+      remaining: ["sensor", /^(verbleibende zeit|time remaining)$/], total: ["sensor", /^(gesamtdauer|total duration)$/],
+      elapsed: ["sensor", /^(verstrichene zeit|elapsed time)$/], progress: ["sensor", /^(fortschritt|progress)$/],
+      phase: ["sensor", /^(aktuelle phase|current phase)$/], power: ["sensor", /^(aktuelle leistung|current power)$/],
+      cycles: ["sensor", /^(zyklusanzahl|cycle count)$/], energyTotal: ["sensor", /^(energie gesamt|energy total)$/],
+      lastDuration: ["sensor", /^(dauer des letzten zyklus|last cycle duration)$/], lastEnergy: ["sensor", /^(energie des letzten zyklus|last cycle energy)$/],
+      lastCost: ["sensor", /^(kosten des letzten zyklus|last cycle cost)$/], suggestions: ["sensor", /^(empfohlene einstellungen|suggested settings)/],
+      running: ["binary_sensor", /^(läuft|running)$/], maintenance: ["binary_sensor", /^(wartung fällig|maintenance due)$/],
+      select: ["select", /^(zyklusprogramm|cycle program)$/],
+      pause: ["button", /(pausieren|pause cycle)$/], resume: ["button", /(fortsetzen|resume cycle)$/],
+      end: ["button", /(zyklusende erzwingen|force end cycle)$/], unload: ["button", /(entladen|unloaded|geleert)/],
+    };
+    const map = { profiles: [] };
+    const name = String(main?.attributes?.friendly_name ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+    const prefix = name.replace(/\s+(zustand|state)$/, "");
+    if (main) map.state = c.entity;
+    const best = {};
+    if (prefix) for (const [id, state] of Object.entries(states)) {
+      const friendly = String(state.attributes?.friendly_name ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!friendly.startsWith(prefix + " ")) continue;
+      const tail = friendly.slice(prefix.length + 1);
+      const domain = ucpDomain(id);
+      const profile = domain === "sensor" && tail.match(/^(?:profil|profile)\s+(.+?)\s+(?:anzahl|count)$/);
+      if (profile) { map.profiles.push({ id, label: state.attributes.friendly_name.replace(/\s+/g, " ").slice(prefix.length + 1).replace(/^(profil|profile)\s+/i, "").replace(/\s+(anzahl|count)$/i, "") }); continue; }
+      for (const [role, [roleDomain, pattern]] of Object.entries(roles)) {
+        if (role === "state" || domain !== roleDomain || !pattern.test(tail)) continue;
+        const score = (state.attributes.unit_of_measurement ? 1 : 0) + (role === "energyTotal" && state.attributes.state_class === "total_increasing" ? 2 : 0);
+        if (!(role in best) || score > best[role]) { best[role] = score; map[role] = id; }
+      }
+    }
+    for (const [role, option] of [["program", "wd_program"], ["remaining", "wd_remaining"], ["progress", "wd_progress"], ["power", "wd_power"], ["phase", "wd_phase"], ["select", "wd_select"]]) {
+      if (c[option] && states[c[option]]) map[role] = c[option];
+    }
+    map.profiles.sort((a, b) => (ucpNum(states[b.id]?.state) ?? 0) - (ucpNum(states[a.id]?.state) ?? 0));
+    this._wdCache = { key, map };
+    return map;
+  }
+
+  async _wdAct(action, raw) {
+    const map = this._wd();
+    const hass = this._hass;
+    try {
+      if (action === "wd-program" && map.select && raw) await hass.callService("select", "select_option", { entity_id: map.select, option: raw });
+      else if (action === "wd-press" && map[raw]?.startsWith("button.")) await hass.callService("button", "press", { entity_id: map[raw] });
+    } catch (error) {
+      this._feedback = error?.message || "Action failed.";
+      this._render();
+    }
+  }
 
   // Pi-hole: Entitäten werden über das friendly_name-Präfix und die Rollenbezeichnung (deutsch/englisch) gefunden
 
@@ -1036,6 +1176,16 @@ class UltimateCardPackage extends HTMLElement {
 
   // BirdNET: vergangene Tage der Energie-Datumsauswahl aus der Verlaufs-Datenbank (letzter Zustand je Tag, Attribut {Name: [24 Werte]})
 
+  async _act(action, raw) {
+    if (action === "dwd-toggle") {
+      const open = new Set(this._dwdOpen ?? []);
+      if (open.has(raw)) open.delete(raw); else open.add(raw);
+      this._dwdOpen = open;
+      this._render();
+      return;
+    }
+    if (action.startsWith("wd-")) return this._wdAct(action, raw);
+  }
 }
 
 if (!customElements.get(UCP_EDITOR)) customElements.define(UCP_EDITOR, UltimateCardEditor);
